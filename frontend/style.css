@@ -108,6 +108,15 @@ dialog::backdrop { background: rgb(31 24 18 / 55%); }
 .cart-summary { margin: 28px 0 20px; }
 .total { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; font-size: 23px; }
 .cart-summary p { margin-top: 12px; }
+#checkout fieldset { margin: 23px 0 0; padding: 0; border: 0; display: grid; gap: 14px; min-width: 0; }
+#checkout legend { padding: 0 0 12px; font-size: 20px; font-weight: 550; }
+#checkout label { display: grid; gap: 5px; font-size: 14px; }
+#checkout input, #checkout textarea, #checkout select { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: white; font: inherit; font-size: 16px; color: var(--ink); }
+#checkout textarea { resize: vertical; }
+#checkout-error:not(:empty) { color: var(--tomato-dark); }
+#checkout-error:empty { margin: 0; }
+#checkout :disabled, .stepper button:disabled { opacity: .6; cursor: default; }
+#receipt { padding: 16px; margin-bottom: 20px; background: #efeae2; border-radius: 10px; line-height: 1.6; overflow-wrap: anywhere; }
 .drawer > .button { width: 100%; }
 .about-dialog { width: min(calc(100% - 32px), 490px); max-height: 90dvh; border-radius: 16px; }
 .about-dialog > .close { position: absolute; right: 14px; top: 14px; }

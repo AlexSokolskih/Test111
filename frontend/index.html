@@ -95,10 +95,25 @@
         <h2 id="cart-heading">Корзина</h2>
         <button type="button" class="icon-button close" aria-label="Закрыть корзину" autofocus><svg class="icon"><use href="#i-x"/></svg></button>
       </div>
+      <div id="receipt" role="status" tabindex="-1" hidden></div>
       <div id="cart-items"></div>
       <div class="cart-summary" hidden>
-        <div class="total"><span>Итого</span><strong id="cart-total"></strong></div>
-        <p>Онлайн-заказ пока недоступен.</p>
+        <div class="total"><span>Пицца</span><strong id="cart-total"></strong></div>
+        <p>Самовывоз бесплатно. Доставка 300 ₽, при заказе от 1 500 ₽ бесплатно.</p>
+        <form id="checkout">
+          <fieldset>
+            <legend>Оформление заказа</legend>
+            <label>Имя<input name="customer_name" autocomplete="name" required minlength="2" maxlength="80"></label>
+            <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 999 123-45-67" required minlength="10" maxlength="20"></label>
+            <label>Как получить заказ
+              <select name="delivery_type"><option value="pickup">Самовывоз</option><option value="delivery">Доставка</option></select>
+            </label>
+            <label id="address-field" hidden>Адрес доставки<input name="address" autocomplete="street-address" maxlength="300" disabled></label>
+            <label>Комментарий (по желанию)<textarea name="comment" rows="2" maxlength="500"></textarea></label>
+            <button type="submit" class="button">Оформить заказ</button>
+          </fieldset>
+          <p id="checkout-error" role="alert"></p>
+        </form>
       </div>
       <button type="button" class="button back-to-menu">Вернуться в меню</button>
       <span class="sr-only" id="cart-announcement" role="status"></span>
